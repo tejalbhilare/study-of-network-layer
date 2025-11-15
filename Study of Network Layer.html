@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/VAISHNAVI/OneDrive/Desktop/new.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study of Network Layer</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#eef4ff;
+    }
+    header{
+      background:#0b3a60;
+      color:#fff;
+      padding:25px;
+      text-align:center;
+    }
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      padding:15px;
+      background:#0f1724;
+      flex-wrap:wrap;
+    }
+    nav button{
+      padding:10px 16px;
+      background:#06b6d4;
+      border:none;
+      border-radius:8px;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    nav button:hover{
+      background:#0891a6;
+    }
+
+    .wrap{
+      max-width:900px;
+      margin:25px auto;
+      padding:0 15px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:20px;
+      box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    }
+
+    .card h2{
+      margin-top:0;
+      color:#0b3a60;
+    }
+
+    pre{
+      background:#f0f7ff;
+      padding:12px;
+      border-radius:10px;
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin:10px 0;
+    }
+    th,td{
+      padding:10px;
+      border-bottom:1px solid #ccc;
+    }
+
+  
+    .osi-diagram{
+      width:260px;
+      margin:0 auto;
+      text-align:center;
+    }
+    .osi-diagram .layer{
+      padding:12px;
+      border:2px solid #000;
+      border-radius:8px;
+      background:#fff;
+      font-weight:bold;
+      margin:6px 0;
+    }
+    .osi-diagram .network{
+      background:#4da6ff;
+      border-color:#004c99;
+    }
+    .arrow{
+      font-size:26px;
+      font-weight:bold;
+    }
+
+    
+    .device-diagram {
+      border:2px solid #0b3a60;
+      padding:10px;
+      border-radius:10px;
+      width:300px;
+      margin:auto;
+      background:#f5fbff;
+      font-weight:bold;
+      text-align:center;
+    }
+
+ 
+    .app-diagram{
+      width:300px;
+      margin:auto;
+      padding:10px;
+      border:2px dashed #0b3a60;
+      border-radius:10px;
+      text-align:center;
+      background:#f0faff;
+      font-weight:bold;
+    }
+     footer{
+      background:#0b3a60;
+      color:white;
+      text-align:center;
+      padding:15px;
+      font-size:16px;
+      margin-top:40px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>STUDY OF NETWORK LAYER </h1>
+</header>
+
+<nav>
+  <button onclick="go(&#39;intro&#39;)">Intro</button>
+  <button onclick="go(&#39;functions&#39;)">Functions</button>
+  <button onclick="go(&#39;devices&#39;)">Devices</button>
+  <button onclick="go(&#39;protocols&#39;)">Protocols</button>
+  <button onclick="go(&#39;apps&#39;)">Applications</button>
+  <button onclick="go(&#39;conclusion&#39;)">Conclusion</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <section class="card" id="intro">
+    <h2>1. Introduction to Network Layer</h2>
+
+    <p>The Network Layer is  the 3 layer in OSI Layer. It is helps data travel from one network to another using IP addresses.  
+    It chooses the best route so data reaches the correct destination.</p>
+
+    <h3>OSI LAYER POSITION </h3>
+    <div class="osi-diagram">
+      <div class="layer">Application</div>
+      <div class="arrow">↓</div>
+
+      <div class="layer">Transport</div>
+      <div class="arrow">↓</div>
+
+      <div class="layer network">NETWORK LAYER</div>
+      <div class="arrow">↓</div>
+
+      <div class="layer">Data Link</div>
+      <div class="arrow">↓</div>
+
+      <div class="layer">Physical</div>
+    </div>
+
+  </section>
+
+  <!-- FUNCTIONS -->
+  <section class="card" id="functions">
+    <h2>2. Functions of the Network Layer</h2>
+
+    <h3>✔ 1. Logical Addressing</h3>
+    <p>Every device gets an **IP address** so routers know where to send data.</p>
+
+    <h3>✔ 2. Routing</h3>
+    <p>Routers select the best path using routing protocols like **OSPF, RIP, BGP**.</p>
+
+    <h3>✔ 3. Packet Forwarding</h3>
+    <p>Routers move packets from one network to another.</p>
+
+    <h3>✔ 4. Fragmentation</h3>
+    <p>If a packet is too large, the network layer breaks it into smaller pieces.</p>
+  </section>
+
+  <!-- DEVICES -->
+  <section class="card" id="devices">
+    <h2>3. Network Layer Devices</h2>
+
+    <div class="device-diagram">
+      INTERNET  
+      <br> ↓  
+      <br> [ ROUTER ]  
+      <br> ↓  
+      <br> [ L3 SWITCH ]  
+      <br> ↓  
+      <br> DEVICES (PCs, Phones)
+    </div>
+
+    <table>
+      <tbody><tr><th>Device</th><th>Function</th></tr>
+      <tr><td>Router</td><td>Selects path &amp; forwards packets</td></tr>
+      <tr><td>Layer 3 Switch</td><td>Fast routing inside LAN</td></tr>
+      <tr><td>Firewall</td><td>Blocks or allows traffic</td></tr>
+      <tr><td>Gateway</td><td>Connects different types of networks</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- PROTOCOLS -->
+  <section class="card" id="protocols">
+    <h2>4. Network Layer Protocols</h2>
+
+    <ul>
+      <li><strong>IP</strong> – Main protocol for addressing &amp; routing</li>
+      <li><strong>ICMP</strong> – Used for testing (ping)</li>
+      <li><strong>ARP</strong> – Finds MAC using IP</li>
+      <li><strong>NAT</strong> – Converts private IP to public IP</li>
+    </ul>
+
+    <h3>Routing Protocols</h3>
+    <ul>
+      <li>RIP – simple distance-vector</li>
+      <li>OSPF – fast, used in large networks</li>
+      <li>BGP – runs the entire internet</li>
+    </ul>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section class="card" id="apps">
+    <h2>5. Applications of Network Layer</h2>
+
+    <div class="app-diagram">
+      Apps (YouTube, WhatsApp)  
+      <br>↓  
+      Transport  
+      <br>↓  
+      <strong>Network Layer</strong>  
+      <br>↓  
+      Data Link  
+      <br>↓  
+      Physical
+    </div>
+
+    <p>All online apps use the Network Layer:  
+      </p><ul>
+        <li>Video Streaming</li>
+        <li>Online Gaming</li>
+        <li>Cloud Services</li>
+        <li>Email &amp; Browsing</li>
+      </ul>
+    <p></p>
+  </section>
+
+  
+  <!-- CONCLUSION -->
+  <section class="card" id="conclusion">
+    <h2>6. Conclusion</h2>
+    <p>The Network Layer is responsible for **IP addressing, routing, and packet forwarding**.  
+    It ensures data reaches the right place even across many networks.  
+    Without Layer 3, the internet would not exist.</p>
+  </section>
+
+  
+  <footer>© 2025 Networking — Quick Guide</footer>
+</div>
+
+<script>
+  function go(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
+</script>
+
+
+
+</body></html>
